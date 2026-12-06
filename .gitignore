@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+route_engine/target/
+*.pyd
+*.dll
+.DS_Store
+Thumbs.db
