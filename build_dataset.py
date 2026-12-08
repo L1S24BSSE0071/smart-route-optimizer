@@ -214,11 +214,15 @@ def main():
     else:
         osm_file = sys.argv[sys.argv.index("--osm-file") + 1] if "--osm-file" in sys.argv else None
         nodes, roads = convert_graph(download_graph(osm_file))
-        source = "OpenStreetMap via osmnx (Lahore, drive network)"
+        if osm_file:
+            source = ("OpenStreetMap (Geofabrik Pakistan extract) cut to a box "
+                      "around central Lahore: lat 31.48-31.56, lon 74.32-74.40, drivable roads")
+        else:
+            source = "OpenStreetMap via osmnx (Lahore, drive network)"
     print("Cleaned graph:", len(nodes), "nodes,", len(roads), "two-way roads")
 
     info = {"source": source,
-            "centre": [CENTRE_LAT, CENTRE_LON], "radius_m": DOWNLOAD_RADIUS_M,
+            "centre": [CENTRE_LAT, CENTRE_LON],
             "cleaned_total": {"nodes": len(nodes), "edges": len(roads)}, "maps": {}}
 
     for file_name, size in MAP_SIZES.items():

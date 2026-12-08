@@ -1,10 +1,9 @@
 {
-  "source": "OpenStreetMap via osmnx (Lahore, drive network)",
+  "source": "OpenStreetMap (Geofabrik Pakistan extract) cut to a box around central Lahore: lat 31.48-31.56, lon 74.32-74.40, drivable roads",
   "centre": [
     31.5204,
     74.3587
   ],
-  "radius_m": 5000,
   "cleaned_total": {
     "nodes": 11134,
     "edges": 14905
