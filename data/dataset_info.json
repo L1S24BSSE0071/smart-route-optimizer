@@ -1,35 +1,35 @@
 {
-  "source": "SYNTHETIC city-like grid (offline fallback, not real data)",
+  "source": "OpenStreetMap via osmnx (Lahore, drive network)",
   "centre": [
     31.5204,
     74.3587
   ],
   "radius_m": 5000,
   "cleaned_total": {
-    "nodes": 6400,
-    "edges": 11377
+    "nodes": 11134,
+    "edges": 14905
   },
   "maps": {
     "city_graph_small.json": {
       "nodes": 50,
-      "edges": 74,
-      "avg_road_km": 0.1199,
-      "min_road_km": 0.05773,
-      "max_road_km": 0.17924
+      "edges": 62,
+      "avg_road_km": 0.1037,
+      "min_road_km": 0.00776,
+      "max_road_km": 0.51655
     },
     "city_graph_medium.json": {
       "nodes": 500,
-      "edges": 831,
-      "avg_road_km": 0.1209,
-      "min_road_km": 0.04848,
-      "max_road_km": 0.24614
+      "edges": 693,
+      "avg_road_km": 0.0798,
+      "min_road_km": 0.00179,
+      "max_road_km": 0.604
     },
     "city_graph.json": {
       "nodes": 5000,
-      "edges": 8849,
-      "avg_road_km": 0.1197,
-      "min_road_km": 0.04361,
-      "max_road_km": 0.24614
+      "edges": 6820,
+      "avg_road_km": 0.0904,
+      "min_road_km": 0.0001,
+      "max_road_km": 1.52976
     }
   }
 }
