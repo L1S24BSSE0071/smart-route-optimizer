@@ -33,6 +33,8 @@ dataset_info.json       counts and statistics for the notebook
 
 Run it with:
     python build_dataset.py              real OpenStreetMap download (needs internet)
+    python build_dataset.py --osm-file data/lahore.osm
+                                         use an OSM XML file you downloaded yourself
     python build_dataset.py --synthetic  offline fallback: a made-up city-like
                                          road grid (clearly NOT real data)
 """
@@ -64,12 +66,17 @@ def to_flat_km(lat, lon):
     return x, y
 
 
-def download_graph():
-    """Steps 1-2: download Lahore and keep the largest connected part."""
+def download_graph(osm_file=None):
+    """Steps 1-2: get Lahore (download, or read a saved .osm file) and keep
+    the largest connected part."""
     import osmnx as ox          # imported here so --synthetic works without osmnx
-    print("Downloading road network from OpenStreetMap ...")
-    graph = ox.graph_from_point((CENTRE_LAT, CENTRE_LON), dist=DOWNLOAD_RADIUS_M,
-                                network_type="drive")
+    if osm_file:
+        print("Reading road network from file", osm_file, "...")
+        graph = ox.graph_from_xml(osm_file)
+    else:
+        print("Downloading road network from OpenStreetMap ...")
+        graph = ox.graph_from_point((CENTRE_LAT, CENTRE_LON), dist=DOWNLOAD_RADIUS_M,
+                                    network_type="drive")
     print("  downloaded:", len(graph.nodes), "nodes,", len(graph.edges), "edges")
     graph = ox.truncate.largest_component(graph, strongly=True)
     print("  after keeping largest connected component:", len(graph.nodes), "nodes")
@@ -205,7 +212,8 @@ def main():
         nodes, roads = make_synthetic_roads()
         source = "SYNTHETIC city-like grid (offline fallback, not real data)"
     else:
-        nodes, roads = convert_graph(download_graph())
+        osm_file = sys.argv[sys.argv.index("--osm-file") + 1] if "--osm-file" in sys.argv else None
+        nodes, roads = convert_graph(download_graph(osm_file))
         source = "OpenStreetMap via osmnx (Lahore, drive network)"
     print("Cleaned graph:", len(nodes), "nodes,", len(roads), "two-way roads")
 
