@@ -33,7 +33,7 @@ An interactive delivery and fleet route optimization system built for **AL-351 A
 [ Python Backend (app.py & Project_Notebook.ipynb) ]
   • Loads & preprocesses city road graph (data/city_graph.json)
   • Runs Python vs. Rust benchmarks and Matplotlib analysis
-  • Exposes JSON API endpoints (/route, /benchmark)
+  • Exposes JSON API endpoints (POST /route) and serves the frontend
           │  HTTP fetch()
           ▼
 [ Vanilla JS Interactive Frontend (frontend/) ]
@@ -71,12 +71,12 @@ smart-route-optimizer/
 ## Prerequisites & Setup
 
 ### 1. Prerequisites
-* **Anaconda / Python 3.11+**
+* **Anaconda / Python 3.11+ (an active conda/venv is required for `maturin develop`)**
 * **Rust toolchain** (`rustup`, `rustc`, `cargo`) + Windows C++ Build Tools
 
 ### 2. Clone the Repository
 ```bash
-git clone [https://github.com/L1S24BSSE0071/smart-route-optimizer.git](https://github.com/L1S24BSSE0071/smart-route-optimizer.git)
+git clone https://github.com/L1S24BSSE0071/smart-route-optimizer.git
 cd smart-route-optimizer
 ```
 
@@ -85,7 +85,7 @@ cd smart-route-optimizer
 conda activate ailab
 pip install -r requirements.txt
 ```
-*(Or install directly: `pip install maturin flask pandas matplotlib jupyter`)*
+*(The Rust extension must be built inside this same active conda/venv — `maturin develop` installs into the current environment and fails without one.)*
 
 ### 4. Build the Rust Extension (`route_engine`)
 ```bash
@@ -107,7 +107,7 @@ python -c "import route_engine; print('Rust engine loaded successfully')"
    ```bash
    python app.py
    ```
-2. Open `frontend/index.html` in your browser (or via VS Code **Live Server**).
+2. Open http://localhost:5000 in your browser (Flask serves `frontend/` and enables CORS, so no separate web server is needed).
 3. Click the map to select a depot and delivery stops, choose an algorithm and engine (**Python** or **Rust**), and view the live route and performance metrics.
 
 ### Option B: Run the Technical Jupyter Notebook
@@ -135,12 +135,12 @@ Run **Kernel → Restart & Run All** to reproduce all data preprocessing steps, 
 
 * **Course:** AL-351 Artificial Intelligence Lab (BSSE) — University of Central Punjab, Lahore
 * **Lab Instructor:** Khizar Iqbal
-* **Course Theory Instructor:** Mr. Haider Quraeshi
+* **Course Theory Instructor:** Mr. Haider Sultan Ahad
 
 | Member | Roll Number | Role |
 | :--- | :--- | :--- |
 | **Zohaib Akmal** | `L1S24BSSE0071` | Technical Lead (Python AI Algorithms, Rust `PyO3` Engine, Backend API) |
-| **[Partner Name]** | `[Partner Roll No]` | Documentation, UI & QA Lead (19-Section Notebook, Frontend UI, Manual Testing) |
+| **Zunaira Sadiq** | `L1S25BSSE0042` | Documentation, UI & QA Lead (19-Section Notebook, Frontend UI, Manual Testing) |
 
 ---
 

@@ -1,0 +1,9 @@
+maturin>=1.16,<2.0
+flask
+flask-cors
+numpy
+pandas
+matplotlib
+osmnx
+networkx
+jupyter
