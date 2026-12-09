@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Smart Logistics & Multi-Stop Route Optimizer
 
 An interactive delivery and fleet route optimization system built for **AL-351 Artificial Intelligence Lab** (University of Central Punjab). The application combines informed graph search (**A\***) with meta-heuristic local search (**2-Opt Hill Climbing** and **Simulated Annealing**), using a compiled **Rust (`PyO3`)** search engine to accelerate CPU-intensive pathfinding and tour optimization over real-world road networks.
@@ -147,3 +148,7 @@ Run **Kernel → Restart & Run All** to reproduce all data preprocessing steps, 
 ## License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+=======
+# smart-route-optimizer
+AI Lab Project: Multi-stop delivery route optimizer using A* Search, 2-Opt Local Search, Python, Rust (PyO3), and Vanilla JS.
+>>>>>>> parent of ea1ec8e (Revise README with comprehensive project details)
