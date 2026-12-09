@@ -1,0 +1,7 @@
+maturin
+flask
+flask-cors
+numpy
+pandas
+matplotlib
+jupyter
