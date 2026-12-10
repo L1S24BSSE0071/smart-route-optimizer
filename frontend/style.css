@@ -1,0 +1,249 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.topbar {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #2563eb;
+}
+
+.topbar h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.topbar p {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    margin-top: 2px;
+}
+
+.badge {
+    background-color: #16a34a;
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 18px;
+    padding: 18px 24px;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.panel h2 {
+    font-size: 0.95rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+select,
+input[type="range"] {
+    width: 100%;
+    padding: 7px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background-color: #ffffff;
+}
+
+input[type="range"] {
+    padding: 0;
+    cursor: pointer;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.btn {
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn.primary {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn.primary:hover {
+    background-color: #1d4ed8;
+}
+
+.btn.secondary {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.btn.secondary:hover {
+    background-color: #334155;
+}
+
+.btn.outline {
+    background-color: #ffffff;
+    color: #334155;
+    border-color: #cbd5e1;
+}
+
+.btn.outline:hover {
+    background-color: #f1f5f9;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.metric-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    font-size: 0.72rem;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.metric-card strong {
+    font-size: 1rem;
+    color: #0f172a;
+    margin-top: 2px;
+}
+
+.summary-note {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: #475569;
+    line-height: 1.4;
+}
+
+.legend ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.82rem;
+}
+
+.legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.depot {
+    background-color: #0f172a;
+    border-radius: 2px;
+}
+
+.dot.stop {
+    background-color: #dc2626;
+}
+
+.dot.explored {
+    background-color: #f59e0b;
+}
+
+.line.route {
+    width: 16px;
+    height: 3px;
+    background-color: #16a34a;
+    display: inline-block;
+}
+
+.canvas-wrapper {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#mapCanvas {
+    width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #fafcff;
+    cursor: crosshair;
+}
+
+.canvas-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.82rem;
+    color: #475569;
+}
+
+@media (max-width: 960px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}

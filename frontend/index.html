@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Route Optimizer — A* & 2-Opt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Smart Logistics &amp; Multi-Stop Route Optimizer</h1>
+            <p>AL-351 Artificial Intelligence Lab &middot; A* Search + 2-Opt Local Search (Python vs. Rust PyO3)</p>
+        </div>
+        <span id="statusBadge" class="badge">Ready</span>
+    </header>
+
+    <main class="layout">
+        <aside class="sidebar">
+            <section class="panel">
+                <h2>Configuration</h2>
+
+                <label for="datasetSelect">Road Map Dataset</label>
+                <select id="datasetSelect">
+                    <option value="small_52">Small — Berlin-52 (52 nodes)</option>
+                    <option value="medium_442">Medium — PCB-442 (442 nodes)</option>
+                    <option value="large_1002">Large — PR-1002 (1,002 nodes)</option>
+                </select>
+
+                <label for="modeSelect">Routing Mode</label>
+                <select id="modeSelect">
+                    <option value="single">Single-Pair Shortest Path (Start &rarr; Goal)</option>
+                    <option value="tour">Multi-Stop Delivery Tour (2-Opt)</option>
+                </select>
+
+                <label for="algoSelect">Search Algorithm</label>
+                <select id="algoSelect">
+                    <option value="astar">A* Search (f = g + h)</option>
+                    <option value="weighted_astar">Weighted A* (f = g + w&middot;h)</option>
+                    <option value="ucs">Uniform Cost Search (UCS)</option>
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                </select>
+
+                <div id="weightControl" class="slider-group">
+                    <label for="weightSlider">Heuristic Weight (w): <strong id="weightValue">1.5</strong></label>
+                    <input type="range" id="weightSlider" min="1.0" max="3.0" step="0.1" value="1.5">
+                </div>
+
+                <label for="engineSelect">Execution Engine</label>
+                <select id="engineSelect">
+                    <option value="rust">Rust (PyO3 Compiled Core)</option>
+                    <option value="python">Pure Python Baseline</option>
+                    <option value="compare">Compare Both (Python vs. Rust)</option>
+                </select>
+
+                <div class="btn-group">
+                    <button id="runBtn" class="btn primary">Run Optimizer</button>
+                    <button id="sampleBtn" class="btn secondary">Load Sample Stops</button>
+                    <button id="clearBtn" class="btn outline">Clear Selection</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Live Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Route Cost</span>
+                        <strong id="metricCost">--</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Nodes Expanded</span>
+                        <strong id="metricExpanded">--</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Python Time</span>
+                        <strong id="metricPyTime">--</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Rust Time</span>
+                        <strong id="metricRsTime">--</strong>
+                    </div>
+                </div>
+                <p id="metricSummary" class="summary-note">Click nodes on the map to select a depot and delivery stops,
+                    then click Run Optimizer.</p>
+            </section>
+
+            <section class="panel legend">
+                <h2>Map Legend</h2>
+                <ul>
+                    <li><span class="dot depot"></span> Depot / Start Node</li>
+                    <li><span class="dot stop"></span> Goal / Delivery Stop</li>
+                    <li><span class="dot explored"></span> Explored Frontier Node</li>
+                    <li><span class="line route"></span> Computed Optimal Route</li>
+                </ul>
+            </section>
+        </aside>
+
+        <section class="canvas-wrapper">
+            <canvas id="mapCanvas" width="900" height="620"></canvas>
+            <div class="canvas-footer">
+                <span id="selectedList">Selected Nodes: None</span>
+                <span id="hoverCoords">Hover over a node to inspect ID</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
