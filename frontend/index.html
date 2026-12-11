@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Route Optimizer — A* & 2-Opt</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
     <header class="topbar">
         <div>
@@ -70,7 +68,7 @@
                         <strong id="metricCost">--</strong>
                     </div>
                     <div class="metric-card">
-                        <span class="metric-label">Nodes Expanded</span>
+                        <span id="metricExpandedLabel" class="metric-label">Nodes Expanded</span>
                         <strong id="metricExpanded">--</strong>
                     </div>
                     <div class="metric-card">
@@ -82,8 +80,7 @@
                         <strong id="metricRsTime">--</strong>
                     </div>
                 </div>
-                <p id="metricSummary" class="summary-note">Click nodes on the map to select a depot and delivery stops,
-                    then click Run Optimizer.</p>
+                <p id="metricSummary" class="summary-note">Click nodes on the map to select a depot and delivery stops, then click Run Optimizer.</p>
             </section>
 
             <section class="panel legend">
@@ -108,5 +105,4 @@
 
     <script src="app.js"></script>
 </body>
-
 </html>
